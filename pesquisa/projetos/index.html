@@ -1,11 +1,102 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projetos de Pesquisa | TiPCA</title><style>body{font-family:Inter,system-ui,sans-serif;max-width:1000px;margin:auto;padding:30px 20px;color:#26313b;background:#f8f9fa}h1{color:#563676}.line{color:#667085}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:22px}.tag{color:#563676;font-size:.75rem;font-weight:800}.card h2{font-size:1.1rem}.actions{display:flex;gap:8px;margin-top:16px}.btn{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:6px;font-weight:700;font-size:.85rem}.apply{background:#e63946;color:#fff}.detail{border:1px solid #563676;color:#563676}.callout{background:#f0e6ff;border-left:4px solid #563676;padding:18px;margin:25px 0;border-radius:7px}.callout a{color:#563676;font-weight:800}@media(max-width:600px){.actions{flex-direction:column}}</style></head><body><h1>Projetos de Pesquisa</h1><p class="line">Projetos ativos vinculados à linha <strong>Sistemas Elétricos, Automação, Controle e Tecnologias Inteligentes</strong>.</p><div class="callout"><strong>Inscrições PIC 2027</strong><br><a href="https://sites.google.com/view/pesquisaeletrica/pesquisa/iniciacao-cientifica-pic" target="_blank" rel="noopener noreferrer">Ver informações e formulários de inscrição →</a></div><div class="grid">
-<div class="card"><span class="tag">PROJETO 01</span><h2>CLP em Plataforma Aberta</h2><p>Desenvolvimento de Kit de Controlador Lógico Programável de baixo custo com plataforma aberta para ensino de Engenharia a distância.</p><div class="actions"><a class="btn detail" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/projetos_de_pesquisa/clp" target="_blank" rel="noopener noreferrer">Sobre o Projeto</a><a class="btn apply" href="https://forms.cloud.microsoft/r/nda1TKuYCX">Inscreva-se</a></div></div>
-<div class="card"><span class="tag">PROJETO 02</span><h2>Arquiteturas Ciber-Cognitivas</h2><p>Arquiteturas distribuídas baseadas em inteligência artificial, robótica de enxame, IoT de baixo consumo e dispositivos wearables.</p><div class="actions"><a class="btn detail" href="#pagina-pendente">Sobre o Projeto</a><a class="btn apply" href="https://forms.cloud.microsoft/r/Vx9qKAggP5?origin=lprLink">Inscreva-se</a></div></div>
-<div class="card"><span class="tag">PROJETO 03</span><h2>Conversores CC-CC para Painéis Solares</h2><p>Análise de topologias de conversores CC-CC aplicadas a sistemas fotovoltaicos.</p><div class="actions"><a class="btn detail" href="#pagina-pendente">Sobre o Projeto</a><a class="btn apply" href="https://forms.gle/V4dz143fARdJAy6a9">Inscreva-se</a></div></div>
-<div class="card"><span class="tag">PROJETO 04</span><h2>Hardware, PCBs e Protótipos Eletrônicos</h2><p>Desenvolvimento de hardware, placas de circuito impresso e protótipos eletrônicos.</p><div class="actions"><a class="btn detail" href="#pagina-pendente">Sobre o Projeto</a><a class="btn apply" href="https://forms.gle/6BF1xs2RksNM65Sg7">Inscreva-se</a></div></div>
-<div class="card"><span class="tag">PROJETO 05</span><h2>Nanossatélite CubeSat</h2><p>Desenvolvimento de modelo de engenharia e subsistema elétrico de potência para nanossatélite CubeSat.</p><div class="actions"><a class="btn detail" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/projetos_de_pesquisa/cubesat">Sobre o Projeto</a><a class="btn apply" href="https://forms.cloud.microsoft/r/XXa2zrBEwu">Inscreva-se</a></div></div>
-<div class="card"><span class="tag">PROJETO 06</span><h2>Redes Industriais e Automação</h2><p>Redes industriais e sistemas de comunicação para automação industrial.</p><div class="actions"><a class="btn detail" href="#pagina-pendente">Sobre o Projeto</a><a class="btn apply" href="https://forms.gle/PPKsJBLmRc4tHRF27">Inscreva-se</a></div></div>
-</div><script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos de pesquisa | TiPCA Lab</title>
+<meta name="description" content="Projetos de pesquisa do TiPCA Lab, vinculados à linha Sistemas Elétricos, Automação, Controle e Tecnologias Inteligentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://mariaalineg.github.io/tipca-site/assets/css/tipca.css">
+<style>
+/* Regras exclusivas da lista de projetos. A base visual vem de assets/css/tipca.css. */
+.projects { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.projects li { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 12px 40px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--tipca-rule); }
+.projects li:first-child { border-top: 2px solid var(--tipca-violet); }
+.projects h2 { font-size: var(--tipca-step-2); margin-bottom: 6px; }
+.projects p { margin: 0; color: var(--tipca-muted); max-width: 64ch; }
+.status { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; font-family: var(--tipca-font-display); font-weight: 500; font-size: 1rem; color: var(--tipca-violet-night); }
+.act { justify-self: end; }
+.go { display: inline-flex; align-items: center; gap: 12px; font-family: var(--tipca-font-display); font-weight: 600; font-size: 1.08rem; color: var(--tipca-violet); text-decoration: none; }
+.go .tipca-list-mark { width: 38px; height: 38px; border: 1px solid var(--tipca-rule); border-radius: 50%; display: grid; place-items: center; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.go .tipca-list-mark svg { width: 15px; height: 15px; }
+.go:hover, .go:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.go:hover .tipca-list-mark, .go:focus-visible .tipca-list-mark { background: var(--tipca-violet); border-color: var(--tipca-violet); color: #fff; }
+.soon { font-family: var(--tipca-font-display); font-weight: 500; color: var(--tipca-muted); }
+.join { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px 56px; align-items: end; }
+.join p:last-child { margin-bottom: 0; }
+.join .tipca-actions { flex-direction: column; align-items: stretch; }
+@media (max-width: 820px) {
+  .projects li { grid-template-columns: 1fr; }
+  .act { justify-self: start; }
+  .join { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="tipca-container">
+
+  <header class="tipca-page-header">
+    <a class="tipca-crumb" href="https://sites.google.com/view/pesquisaeletrica/pesquisa" target="_blank" rel="noopener noreferrer">Pesquisa</a>
+    <h1>Projetos de pesquisa</h1>
+    <p>Seis projetos vinculados à linha <span class="tipca-research-line">Sistemas Elétricos, Automação, Controle e Tecnologias Inteligentes</span>. Cada um recebe estudantes de iniciação científica.</p>
+  </header>
+
+  <aside class="tipca-status" style="margin-top:28px" aria-label="Situação do PIC 2027">
+    <span class="tipca-led" aria-hidden="true"></span>
+    <p><strong>PIC 2027: inscrições encerradas.</strong> O resultado será divulgado em 18 de dezembro.</p>
+    <a class="tipca-link" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/iniciacao-cientifica-pic" target="_blank" rel="noopener noreferrer">Ver o PIC 2027</a>
+  </aside>
+
+  <section class="tipca-section" aria-label="Lista de projetos">
+    <ul class="projects">
+      <li>
+        <div class="what"><h2>CLP em Plataforma Aberta</h2><p>Kit de controlador lógico programável de baixo custo, com ESP32, Arduino e OpenPLC, para o ensino de engenharia a distância.</p><span class="status"><span class="tipca-led tipca-led--on" aria-hidden="true"></span>Em andamento desde 2025</span></div>
+        <div class="act"><a class="go" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/projetos_de_pesquisa/clp" target="_blank" rel="noopener noreferrer">Conheça o projeto<span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+        <!-- Formulário de inscrição do PIC (reativar quando abrir novo edital): https://forms.cloud.microsoft/r/nda1TKuYCX -->
+      </li>
+      <li>
+        <div class="what"><h2>Arquiteturas Ciber-Cognitivas</h2><p>Arquiteturas distribuídas com inteligência artificial, robótica de enxame, IoT de baixo consumo e dispositivos vestíveis.</p></div>
+        <div class="act"><span class="soon">Página em preparação</span></div>
+        <!-- Formulário de inscrição do PIC (reativar quando abrir novo edital): https://forms.cloud.microsoft/r/Vx9qKAggP5?origin=lprLink -->
+      </li>
+      <li>
+        <div class="what"><h2>Conversores CC-CC para Painéis Solares</h2><p>Análise de topologias de conversores CC-CC aplicadas a sistemas fotovoltaicos.</p></div>
+        <div class="act"><span class="soon">Página em preparação</span></div>
+        <!-- Formulário de inscrição do PIC (reativar quando abrir novo edital): https://forms.gle/V4dz143fARdJAy6a9 -->
+      </li>
+      <li>
+        <div class="what"><h2>Hardware, PCBs e Protótipos Eletrônicos</h2><p>Desenvolvimento de hardware, placas de circuito impresso e protótipos eletrônicos.</p></div>
+        <div class="act"><span class="soon">Página em preparação</span></div>
+        <!-- Formulário de inscrição do PIC (reativar quando abrir novo edital): https://forms.gle/6BF1xs2RksNM65Sg7 -->
+      </li>
+      <li>
+        <div class="what"><h2>Nanossatélite CubeSat</h2><p>Modelo de engenharia de bancada de um CubeSat 1U, com foco no subsistema elétrico de potência.</p><span class="status"><span class="tipca-led" aria-hidden="true"></span>Início em 2027</span></div>
+        <div class="act"><a class="go" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/projetos_de_pesquisa/cubesat" target="_blank" rel="noopener noreferrer">Conheça o projeto<span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+        <!-- Formulário de inscrição do PIC (reativar quando abrir novo edital): https://forms.cloud.microsoft/r/XXa2zrBEwu -->
+      </li>
+      <li>
+        <div class="what"><h2>Redes Industriais e Automação</h2><p>Redes industriais e sistemas de comunicação para automação industrial.</p></div>
+        <div class="act"><span class="soon">Página em preparação</span></div>
+        <!-- Formulário de inscrição do PIC (reativar quando abrir novo edital): https://forms.gle/PPKsJBLmRc4tHRF27 -->
+      </li>
+    </ul>
+  </section>
+
+  <section class="tipca-section tipca-panel tipca-on-dark join" aria-labelledby="participar">
+    <div>
+      <h2 id="participar">Como participar</h2>
+      <p style="margin-top:14px">Os projetos recebem estudantes pelo Programa de Iniciação Científica, com orientação a distância. A inscrição é feita por projeto, nos períodos de edital.</p>
+    </div>
+    <div class="tipca-actions">
+      <a class="tipca-button tipca-button-primary" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/iniciacao-cientifica-pic" target="_blank" rel="noopener noreferrer">Conheça o PIC</a>
+      <a class="tipca-button tipca-button-secondary" href="https://sites.google.com/view/pesquisaeletrica/inicio/equipe" target="_blank" rel="noopener noreferrer">Equipe e estudantes</a>
+    </div>
+  </section>
+
+</main>
+<script>
 /* Fora do Google Sites, links do próprio site abrem na mesma aba.
    Dentro do Google Sites (incorporado), continuam em nova aba: o Google Sites bloqueia a navegação da página principal. */
 (function () {
@@ -14,4 +105,5 @@
   document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (own.test(a.href)) a.removeAttribute('target'); });
 })();
 </script>
-</body></html>
+</body>
+</html>
