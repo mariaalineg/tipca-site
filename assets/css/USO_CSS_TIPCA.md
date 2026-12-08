@@ -1,94 +1,67 @@
-# Uso do CSS compartilhado do TiPCA
+# Uso do CSS compartilhado do TiPCA (v2)
 
-Coloque o arquivo em:
+A v2 (dez/2026) unifica a identidade visual. Home, Pesquisa e Equipe já usam este arquivo; as demais páginas continuam com estilo próprio até serem migradas.
 
-```text
-tipca-site/assets/css/tipca.css
-```
+## Direção visual
 
-Em páginas como `equipe/index.html` ou `pesquisa/index.html`, use:
+- **Um único roxo**, tirado do logo: `#551375` (`--tipca-violet`).
+- **Títulos e interface:** Barlow Semi Condensed, de desenho inspirado em DIN, como o letreiro de painéis elétricos.
+- **Texto corrido:** Source Serif 4, serifa de leitura acadêmica.
+- **Âmbar** (`--tipca-amber`) só em gráficos e indicadores; para texto use `--tipca-amber-text`.
+- Conteúdo organizado em listas com fios, não em grades de cards iguais.
+- Rótulos em caixa alta, numeração em itens que não são sequência e setas "→" no fim de links ficam fora.
 
-```html
-<link rel="stylesheet" href="../assets/css/tipca.css">
-```
+## Cabeçalho mínimo
 
-Em páginas dois níveis abaixo, como `pesquisa/projetos/index.html`, use:
-
-```html
-<link rel="stylesheet" href="../../assets/css/tipca.css">
-```
-
-Em páginas três níveis abaixo, como `pesquisa/projetos/cubesat/index.html`, use:
+Use URLs absolutas. Funcionam tanto no GitHub Pages quanto colando o código em "Incorporar código" no Google Sites.
 
 ```html
-<link rel="stylesheet" href="../../../assets/css/tipca.css">
-```
-
-Para evitar problemas de caminhos dentro do Google Sites, também é possível usar a URL absoluta:
-
-```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="https://mariaalineg.github.io/tipca-site/assets/css/tipca.css">
 ```
 
-## Exemplo mínimo
+## Exemplo de página interna
 
 ```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Página | TiPCA Lab</title>
-  <link rel="stylesheet" href="https://mariaalineg.github.io/tipca-site/assets/css/tipca.css">
-</head>
-<body>
-  <main class="tipca-container">
-    <header class="tipca-page-header">
-      <div class="tipca-kicker">TiPCA Lab</div>
-      <h1>Título da página</h1>
-      <p>Descrição breve e objetiva.</p>
-    </header>
+<main class="tipca-container">
+  <header class="tipca-page-header">
+    <a class="tipca-crumb" href="https://mariaalineg.github.io/tipca-site/home/">TiPCA Lab</a>
+    <h1>Título da página</h1>
+    <p>Descrição breve e objetiva.</p>
+  </header>
 
-    <section class="tipca-section tipca-grid-2">
-      <article class="tipca-card">
-        <h2>Primeiro bloco</h2>
-        <p>Conteúdo.</p>
-        <a class="tipca-link" href="#">Mais informações →</a>
-      </article>
-      <article class="tipca-card">
-        <h2>Segundo bloco</h2>
-        <p>Conteúdo.</p>
-      </article>
-    </section>
-  </main>
-</body>
-</html>
+  <section class="tipca-section">
+    <div class="tipca-section-head">
+      <h2>Seção</h2>
+      <p>Uma frase que explica a seção.</p>
+    </div>
+    <ul class="tipca-list">
+      <li><a href="#"><h3>Item</h3><p>Descrição.</p></a></li>
+      <li><a href="#"><h3>Item</h3><p>Descrição.</p></a></li>
+    </ul>
+  </section>
+</main>
 ```
 
 ## Classes principais
 
-- `.tipca-container`: largura e margens da página.
-- `.tipca-section`: espaçamento entre seções.
-- `.tipca-page-header`: cabeçalho interno da página.
-- `.tipca-kicker`: rótulo superior de seção.
-- `.tipca-grid-2` e `.tipca-grid-3`: grades responsivas.
-- `.tipca-card` e `.tipca-card-compact`: cards.
-- `.tipca-button`, `.tipca-button-primary`, `.tipca-button-secondary`, `.tipca-button-danger`: botões.
-- `.tipca-link`: link editorial.
-- `.tipca-badge`, `.tipca-badge-alert`, `.tipca-badge-success`: etiquetas.
-- `.tipca-banner`: destaque com fundo roxo.
-- `.tipca-callout`: aviso em fundo claro.
-- `.tipca-research-line`: destaque da linha de pesquisa.
-- `.tipca-person-card` e `.tipca-avatar`: equipe e participantes.
-- `.tipca-project-card`: projetos comparáveis.
-- `.tipca-footer`: rodapé interno.
+- `.tipca-container`, `.tipca-section`, `.tipca-section-head`, `.tipca-lead`: estrutura e ritmo.
+- `.tipca-page-header`, `.tipca-crumb`: cabeçalho de página interna.
+- `.tipca-list` (duas colunas) e `.tipca-list--single`: itens separados por fios; `.tipca-list-mark` para o ícone circular.
+- `.tipca-button-primary`, `.tipca-button-secondary`, `.tipca-link`: ações.
+- `.tipca-status` + `.tipca-led` (`--on`, `--off`): aviso de situação (ex.: PIC aberto ou encerrado).
+- `.tipca-panel` + `.tipca-on-dark`: bloco escuro de destaque. Use no máximo um por página.
+- `.tipca-timeline` (`li.is-past`, `li.is-next`): agenda com datas.
+- `.tipca-person-card`, `.tipca-avatar`, `.tipca-person-name`, `.tipca-meta`, `.tipca-tag`: pessoas.
+- `.tipca-research-line`: nome da linha de pesquisa dentro de um texto.
+- `.tipca-footer`: rodapé.
+- Classes da v1 (`.tipca-card`, `.tipca-badge`, `.tipca-banner`, `.tipca-kicker`, `.tipca-grid-2/3`...) continuam funcionando, já no novo visual.
 
-## Migração recomendada
+## Migração das demais páginas
 
-Faça a migração página por página. Em cada HTML:
-
-1. adicione o `<link>` do CSS;
-2. aplique as classes `tipca-*`;
-3. remova do `<style>` local apenas as regras já cobertas pelo arquivo compartilhado;
-4. mantenha localmente apenas regras realmente exclusivas da página;
-5. teste no GitHub Pages e no Google Sites, especialmente no celular.
+1. Troque o `<style>` local pelo cabeçalho mínimo acima.
+2. Reescreva a estrutura com as classes `tipca-*`.
+3. Mantenha no `<style>` local só o que for exclusivo da página.
+4. Teste no GitHub Pages e no Google Sites, no celular. **A altura da página muda: ajuste a altura do bloco incorporado no Google Sites.**
