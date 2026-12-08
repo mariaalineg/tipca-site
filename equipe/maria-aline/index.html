@@ -43,7 +43,7 @@
 
   <header class="profile">
     <div>
-      <a class="tipca-crumb" href="https://mariaalineg.github.io/tipca-site/equipe/" target="_blank" rel="noopener noreferrer">Equipe do TiPCA Lab</a>
+      <a class="tipca-crumb" href="https://sites.google.com/view/pesquisaeletrica/inicio/equipe" target="_blank" rel="noopener noreferrer">Equipe do TiPCA Lab</a>
       <h1>Maria Aline Gonçalves</h1>
       <p class="role">Pesquisadora do TiPCA Lab. Doutora em Engenharia Elétrica pela UNESP (2025).</p>
       <!-- Ícones: Academicons (Lattes, ORCID, ResearchGate; SIL OFL 1.1) e Simple Icons (GitHub; CC0) -->
@@ -97,8 +97,17 @@
     </div>
   </section>
 
-  <p class="back"><a class="tipca-link" href="https://mariaalineg.github.io/tipca-site/equipe/" target="_blank" rel="noopener noreferrer">Voltar para a equipe</a></p>
+  <p class="back"><a class="tipca-link" href="https://sites.google.com/view/pesquisaeletrica/inicio/equipe" target="_blank" rel="noopener noreferrer">Voltar para a equipe</a></p>
 
 </main>
+<script>
+/* Fora do Google Sites, links do próprio site abrem na mesma aba.
+   Dentro do Google Sites (incorporado), continuam em nova aba: o Google Sites bloqueia a navegação da página principal. */
+(function () {
+  if (window.top !== window.self) return;
+  var own = /^https:\/\/(sites\.google\.com\/view\/pesquisaeletrica|mariaalineg\.github\.io\/tipca-site)\//;
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (own.test(a.href)) a.removeAttribute('target'); });
+})();
+</script>
 </body>
 </html>

@@ -351,5 +351,14 @@ function filtrarGuia() {
 }
 init();
 </script>
+<script>
+/* Fora do Google Sites, links do próprio site abrem na mesma aba.
+   Dentro do Google Sites (incorporado), continuam em nova aba: o Google Sites bloqueia a navegação da página principal. */
+(function () {
+  if (window.top !== window.self) return;
+  var own = /^https:\/\/(sites\.google\.com\/view\/pesquisaeletrica|mariaalineg\.github\.io\/tipca-site)\//;
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (own.test(a.href)) a.removeAttribute('target'); });
+})();
+</script>
 </body>
 </html>

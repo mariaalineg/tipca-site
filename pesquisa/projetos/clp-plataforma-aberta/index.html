@@ -111,7 +111,7 @@
 
   <header class="project-hero">
     <div>
-      <a class="tipca-crumb" href="https://mariaalineg.github.io/tipca-site/pesquisa/projetos/" target="_blank" rel="noopener noreferrer">Projetos de pesquisa</a>
+      <a class="tipca-crumb" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/projetos_de_pesquisa" target="_blank" rel="noopener noreferrer">Projetos de pesquisa</a>
       <h1>CLP em Plataforma Aberta</h1>
       <p class="tipca-lead">Um controlador lógico programável didático e de baixo custo, feito com ESP32 e OpenPLC, para que estudantes de engenharia a distância pratiquem automação industrial de onde estiverem.</p>
       <ul class="facts">
@@ -269,7 +269,7 @@
           <li><b>Leonilson Sebastião Vicente</b><span>Engenharia Elétrica</span><span class="focus">Arduino como CLP</span></li>
           <li><b>Nelson Emeliano Silva</b><span>Análise e Desenvolvimento de Sistemas</span><span class="focus">Personalização do OpenPLC</span></li>
         </ul>
-        <p style="margin-top:16px"><a class="tipca-link" href="https://mariaalineg.github.io/tipca-site/equipe/" target="_blank" rel="noopener noreferrer">Ver a equipe completa do TiPCA</a></p>
+        <p style="margin-top:16px"><a class="tipca-link" href="https://sites.google.com/view/pesquisaeletrica/inicio/equipe" target="_blank" rel="noopener noreferrer">Ver a equipe completa do TiPCA</a></p>
       </div>
     </div>
   </section>
@@ -281,11 +281,20 @@
       <p>Você precisa de um computador e de disponibilidade para as reuniões de orientação. O material do kit é enviado ao seu polo.</p>
     </div>
     <div class="tipca-actions">
-      <a class="tipca-button tipca-button-primary" href="https://mariaalineg.github.io/tipca-site/pic/2027/" target="_blank" rel="noopener noreferrer">Conheça o PIC</a>
+      <a class="tipca-button tipca-button-primary" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/iniciacao-cientifica-pic" target="_blank" rel="noopener noreferrer">Conheça o PIC</a>
       <a class="tipca-button tipca-button-secondary" href="https://github.com/mariaalineg/CLP" target="_blank" rel="noopener noreferrer">Ver o repositório</a>
     </div>
   </section>
 
 </main>
+<script>
+/* Fora do Google Sites, links do próprio site abrem na mesma aba.
+   Dentro do Google Sites (incorporado), continuam em nova aba: o Google Sites bloqueia a navegação da página principal. */
+(function () {
+  if (window.top !== window.self) return;
+  var own = /^https:\/\/(sites\.google\.com\/view\/pesquisaeletrica|mariaalineg\.github\.io\/tipca-site)\//;
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (own.test(a.href)) a.removeAttribute('target'); });
+})();
+</script>
 </body>
 </html>

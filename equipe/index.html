@@ -46,7 +46,7 @@
 <main class="tipca-container">
 
   <header class="tipca-page-header">
-    <a class="tipca-crumb" href="https://mariaalineg.github.io/tipca-site/home/" target="_blank" rel="noopener noreferrer">TiPCA Lab</a>
+    <a class="tipca-crumb" href="https://sites.google.com/view/pesquisaeletrica/inicio" target="_blank" rel="noopener noreferrer">TiPCA Lab</a>
     <h1>Nossa equipe</h1>
     <p>Pesquisadores, estudantes de iniciação científica e egressos que participam das atividades de pesquisa do Laboratório de Tecnologias Integradas em Potência, Controle e Automação.</p>
   </header>
@@ -78,7 +78,7 @@
       <p>Os projetos do TiPCA recebem estudantes de diferentes localidades. As cidades abaixo mostram o alcance dessa comunidade de pesquisa.</p>
     </div>
     <article class="project-group">
-      <div class="project-heading"><h3>CLP em Plataforma Aberta</h3><a class="tipca-link" href="https://mariaalineg.github.io/tipca-site/pesquisa/projetos/clp-plataforma-aberta/" target="_blank" rel="noopener noreferrer">Conheça o projeto</a></div>
+      <div class="project-heading"><h3>CLP em Plataforma Aberta</h3><a class="tipca-link" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/projetos_de_pesquisa/clp" target="_blank" rel="noopener noreferrer">Conheça o projeto</a></div>
       <ul class="roster">
         <li><div class="who"><h4>Larissa Ferreira Eleotério</h4><p>Engenharia Elétrica</p></div><p class="where">São João del-Rei, MG</p><p class="when"><span class="tipca-tag">2026</span></p><p class="lat"><a class="tipca-link" href="http://lattes.cnpq.br/6502894549362355" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes de Larissa Ferreira Eleotério">Lattes</a></p></li>
         <li><div class="who"><h4>Arthur Freitas Cardoso</h4><p>Física</p></div><p class="where">Lisboa, PT</p><p class="when"><span class="tipca-tag">2026</span></p><p class="lat"><a class="tipca-link" href="http://lattes.cnpq.br/9697096081470071" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes de Arthur Freitas Cardoso">Lattes</a></p></li>
@@ -86,7 +86,7 @@
       </ul>
     </article>
     <article class="project-group">
-      <div class="project-heading"><h3>Conversores CC-CC</h3><a class="tipca-link" href="https://mariaalineg.github.io/tipca-site/pesquisa/projetos/conversores-cc-cc/" target="_blank" rel="noopener noreferrer">Conheça o projeto</a></div>
+      <div class="project-heading"><h3>Conversores CC-CC</h3><a class="tipca-link" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/projetos_de_pesquisa" target="_blank" rel="noopener noreferrer">Conheça o projeto</a></div>
       <ul class="roster">
         <li><div class="who"><h4>Maurício Lopes Barbosa</h4><p>Engenharia Elétrica</p></div><p class="where">Aracaju, SE</p><p class="when"><span class="tipca-tag">2026</span></p><p class="lat"><a class="tipca-link" href="https://lattes.cnpq.br/3621671594070441" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes de Maurício Lopes Barbosa">Lattes</a></p></li>
         <li><div class="who"><h4>Marlon José do Carmo</h4><p>Engenharia Elétrica</p></div><p class="where">Cataguases, MG</p><p class="when"><span class="tipca-tag">2026</span></p><p class="lat"><a class="tipca-link" href="http://lattes.cnpq.br/7383504674605138" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes de Marlon José do Carmo">Lattes</a></p></li>
@@ -121,5 +121,14 @@
   <p class="note">As páginas pessoais dos pesquisadores e as páginas dos projetos serão ampliadas aos poucos, sem mudança nos endereços usados nesta página.</p>
 
 </main>
+<script>
+/* Fora do Google Sites, links do próprio site abrem na mesma aba.
+   Dentro do Google Sites (incorporado), continuam em nova aba: o Google Sites bloqueia a navegação da página principal. */
+(function () {
+  if (window.top !== window.self) return;
+  var own = /^https:\/\/(sites\.google\.com\/view\/pesquisaeletrica|mariaalineg\.github\.io\/tipca-site)\//;
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (own.test(a.href)) a.removeAttribute('target'); });
+})();
+</script>
 </body>
 </html>

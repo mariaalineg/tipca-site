@@ -27,9 +27,18 @@ p{max-width:830px;margin:0 0 21px;color:#f1eaf5;font-size:clamp(1rem,1.7vw,1.17r
   <h1 id="pic-title">Programa de Iniciação Científica (PIC 2027)</h1>
   <p>Participe dos projetos de pesquisa do TiPCA vinculados à linha Sistemas Elétricos, Automação, Controle e Tecnologias Inteligentes. O PIC 2027 prevê participação de estudantes como bolsistas ou voluntários.</p>
   <div class="actions">
-    <a class="cta" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/inicia%C3%A7%C3%A3o-cient%C3%ADfica-pic" target="_blank" rel="noopener noreferrer">Conheça os projetos e inscreva-se</a>
+    <a class="cta" href="https://sites.google.com/view/pesquisaeletrica/pesquisa/iniciacao-cientifica-pic" target="_blank" rel="noopener noreferrer">Conheça os projetos e inscreva-se</a>
     <span class="deadline">⌛ Inscrições até 09/11/2026</span>
   </div>
 </section>
+<script>
+/* Fora do Google Sites, links do próprio site abrem na mesma aba.
+   Dentro do Google Sites (incorporado), continuam em nova aba: o Google Sites bloqueia a navegação da página principal. */
+(function () {
+  if (window.top !== window.self) return;
+  var own = /^https:\/\/(sites\.google\.com\/view\/pesquisaeletrica|mariaalineg\.github\.io\/tipca-site)\//;
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (own.test(a.href)) a.removeAttribute('target'); });
+})();
+</script>
 </body>
 </html>

@@ -26,7 +26,7 @@
 <main class="tipca-container">
 
   <header class="tipca-page-header">
-    <a class="tipca-crumb" href="https://mariaalineg.github.io/tipca-site/home/" target="_blank" rel="noopener noreferrer">TiPCA Lab</a>
+    <a class="tipca-crumb" href="https://sites.google.com/view/pesquisaeletrica/inicio" target="_blank" rel="noopener noreferrer">TiPCA Lab</a>
     <h1>Pesquisa</h1>
     <p>A estrutura científica, os projetos, as oportunidades de formação e os resultados de pesquisa do laboratório.</p>
   </header>
@@ -48,9 +48,9 @@
       <p>Cada página reúne um aspecto do trabalho do laboratório.</p>
     </div>
     <ul class="tipca-list">
-      <li><a href="https://mariaalineg.github.io/tipca-site/pesquisa/projetos/" target="_blank" rel="noopener noreferrer"><h3>Projetos de pesquisa</h3><p>Os projetos vinculados à linha de pesquisa, com objetivos, temas técnicos e oportunidades de participação.</p><span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-      <li><a href="https://mariaalineg.github.io/tipca-site/pic/2027/" target="_blank" rel="noopener noreferrer"><h3>Iniciação científica</h3><p>O Programa de Iniciação Científica, os processos seletivos e os formulários dos projetos do TiPCA.</p><span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-      <li><a href="https://sites.google.com/view/pesquisaeletrica/pesquisa/produ%C3%A7%C3%A3o-cient%C3%ADfica" target="_blank" rel="noopener noreferrer"><h3>Produção científica</h3><p>Artigos, trabalhos apresentados em eventos e outros resultados desenvolvidos nos projetos.</p><span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a href="https://sites.google.com/view/pesquisaeletrica/pesquisa/projetos_de_pesquisa" target="_blank" rel="noopener noreferrer"><h3>Projetos de pesquisa</h3><p>Os projetos vinculados à linha de pesquisa, com objetivos, temas técnicos e oportunidades de participação.</p><span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a href="https://sites.google.com/view/pesquisaeletrica/pesquisa/iniciacao-cientifica-pic" target="_blank" rel="noopener noreferrer"><h3>Iniciação científica</h3><p>O Programa de Iniciação Científica, os processos seletivos e os formulários dos projetos do TiPCA.</p><span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a href="https://sites.google.com/view/pesquisaeletrica/pesquisa/producao-cientifica" target="_blank" rel="noopener noreferrer"><h3>Produção científica</h3><p>Artigos, trabalhos apresentados em eventos e outros resultados desenvolvidos nos projetos.</p><span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
       <li><a href="https://github.com/mariaalineg/CLP" target="_blank" rel="noopener noreferrer"><h3>Recursos técnicos</h3><p>Códigos, documentação e materiais técnicos publicados. Disponível agora: o repositório do projeto CLP.</p><span class="tipca-list-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
     </ul>
   </section>
@@ -66,5 +66,14 @@
   </section>
 
 </main>
+<script>
+/* Fora do Google Sites, links do próprio site abrem na mesma aba.
+   Dentro do Google Sites (incorporado), continuam em nova aba: o Google Sites bloqueia a navegação da página principal. */
+(function () {
+  if (window.top !== window.self) return;
+  var own = /^https:\/\/(sites\.google\.com\/view\/pesquisaeletrica|mariaalineg\.github\.io\/tipca-site)\//;
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (own.test(a.href)) a.removeAttribute('target'); });
+})();
+</script>
 </body>
 </html>

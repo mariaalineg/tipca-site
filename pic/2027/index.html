@@ -4,4 +4,13 @@
 <div class="project"><strong>Conversores CC-CC para Painéis Solares</strong><br><span class="meta">Coord.: Profa. Ma. Eliane Silva Custódio</span><br><a class="btn" href="https://forms.gle/V4dz143fARdJAy6a9">Formulário de inscrição</a></div>
 <div class="project"><strong>Hardware, PCBs e Protótipos Eletrônicos</strong><br><span class="meta">Coord.: Profa. Ma. Eliane Silva Custódio</span><br><a class="btn" href="https://forms.gle/6BF1xs2RksNM65Sg7">Formulário de inscrição</a></div>
 <div class="project"><strong>Nanossatélite CubeSat</strong><br><span class="meta">Coord.: Profa. Dra. Maria Aline Gonçalves</span><br><a class="btn" href="https://forms.cloud.microsoft/r/XXa2zrBEwu">Formulário de inscrição</a></div>
-<div class="project"><strong>Redes Industriais e Sistemas de Comunicação</strong><br><span class="meta">Coord.: Prof. Dr. Juliano de Mello Pedroso</span><br><a class="btn" href="https://forms.gle/PPKsJBLmRc4tHRF27">Formulário de inscrição</a></div></div></body></html>
+<div class="project"><strong>Redes Industriais e Sistemas de Comunicação</strong><br><span class="meta">Coord.: Prof. Dr. Juliano de Mello Pedroso</span><br><a class="btn" href="https://forms.gle/PPKsJBLmRc4tHRF27">Formulário de inscrição</a></div></div><script>
+/* Fora do Google Sites, links do próprio site abrem na mesma aba.
+   Dentro do Google Sites (incorporado), continuam em nova aba: o Google Sites bloqueia a navegação da página principal. */
+(function () {
+  if (window.top !== window.self) return;
+  var own = /^https:\/\/(sites\.google\.com\/view\/pesquisaeletrica|mariaalineg\.github\.io\/tipca-site)\//;
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (own.test(a.href)) a.removeAttribute('target'); });
+})();
+</script>
+</body></html>
