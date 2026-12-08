@@ -161,6 +161,7 @@ a.tipca-crumb:hover { text-decoration: underline; text-underline-offset: 3px; }
   text-decoration: none; cursor: pointer;
   transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
+.tipca-button svg { flex: none; width: 1.1em; height: 1.1em; margin-right: .5em; }
 .tipca-button-primary { color: #fff; background: var(--tipca-violet); }
 .tipca-button-primary:hover { background: var(--tipca-violet-deep); }
 .tipca-button-secondary { color: var(--tipca-violet); background: transparent; border-color: var(--tipca-violet); }
