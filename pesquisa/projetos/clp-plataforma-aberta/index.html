@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLP em Plataforma Aberta | TiPCA Lab</title>
+<meta name="description" content="Projeto do TiPCA Lab: controlador lógico programável didático e de baixo custo, com ESP32 e OpenPLC, para o ensino de automação na educação a distância.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://mariaalineg.github.io/tipca-site/assets/css/tipca.css">
+<style>
+/* Modelo de página de projeto. A base visual vem de assets/css/tipca.css.
+   Para um novo projeto: copie esta pasta e troque textos, fotos e listas. */
+.project-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; align-items: center; }
+.project-hero h1 { color: var(--tipca-violet); margin: 14px 0 18px; }
+.project-hero .tipca-lead { margin-bottom: 22px; }
+.facts { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 8px; }
+.facts li { display: flex; align-items: center; gap: 12px; font-size: .98rem; }
+.facts strong { font-family: var(--tipca-font-display); font-weight: 600; color: var(--tipca-violet-night); }
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; height: auto; border-radius: var(--tipca-radius-lg); background: var(--tipca-mist); }
+.photo figcaption { margin-top: 10px; font-size: .9rem; color: var(--tipca-muted); }
+
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 56px; }
+.split p { font-size: 1.06rem; max-width: 62ch; }
+.split .goal { font-family: var(--tipca-font-display); font-weight: 600; font-size: var(--tipca-step-2); line-height: 1.2; color: var(--tipca-violet); max-width: 30ch; margin: 18px 0 0; }
+.goals { list-style: none; margin: 0; padding: 0; }
+.goals li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--tipca-rule); position: relative; }
+.goals li:first-child { border-top: 1px solid var(--tipca-rule); }
+.goals li::before { content: ""; position: absolute; left: 4px; top: 24px; width: 10px; height: 2px; background: var(--tipca-amber); }
+
+/* Cadeia de sinal do kit */
+.chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+.chain li { position: relative; padding: 16px 16px 18px; border: 1.5px solid var(--tipca-violet); border-radius: var(--tipca-radius); background: var(--tipca-white); }
+.chain li.core { background: var(--tipca-violet); color: #fff; }
+.chain li.core h3 { color: #fff; }
+.chain li.core p { color: #e8dcf1; }
+.chain h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.chain p { margin: 0; font-size: .9rem; line-height: 1.45; color: var(--tipca-muted); }
+.chain li:not(:last-child)::after {
+  content: ""; position: absolute; top: 50%; right: -24px; width: 20px; height: 2px; background: var(--tipca-violet);
+}
+.chain li:not(:last-child)::before {
+  content: ""; position: absolute; top: calc(50% - 4px); right: -25px; border: 5px solid transparent; border-left: 6px solid var(--tipca-violet); border-right: 0;
+}
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 32px; }
+
+.timeline-wide { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 2px solid var(--tipca-violet); }
+.timeline-wide li { position: relative; padding: 22px 16px 0 0; }
+.timeline-wide li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--tipca-violet); }
+.timeline-wide li.now::before { background: var(--tipca-amber); box-shadow: 0 0 0 4px rgba(227,160,32,.25); }
+.timeline-wide time { display: block; font-family: var(--tipca-font-display); font-weight: 600; font-size: 1.05rem; color: var(--tipca-violet); margin-bottom: 4px; }
+.timeline-wide h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.timeline-wide p { margin: 0; font-size: .9rem; color: var(--tipca-muted); line-height: 1.45; }
+
+.remote { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px 56px; align-items: center; }
+.remote ul { margin: 0; padding: 0; list-style: none; }
+.remote li { padding: 12px 0; border-bottom: 1px solid var(--tipca-rule); }
+.remote li strong { display: block; font-family: var(--tipca-font-display); font-weight: 600; font-size: 1.12rem; color: var(--tipca-violet-night); }
+.remote .photo img { aspect-ratio: 3 / 4; object-fit: cover; }
+
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs li { display: grid; grid-template-columns: 120px 1fr; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--tipca-rule); }
+.pubs li:first-child { border-top: 1px solid var(--tipca-rule); }
+.pubs .kind { font-family: var(--tipca-font-display); font-weight: 500; color: var(--tipca-muted); padding-top: 2px; }
+.pubs h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.pubs p { margin: 0; font-size: .94rem; color: var(--tipca-muted); }
+.pubs .tipca-tag { margin-left: 6px; vertical-align: 1px; }
+.pubs a { color: inherit; text-decoration: none; }
+.pubs a:hover h3 { color: var(--tipca-violet); text-decoration: underline; text-underline-offset: 3px; }
+
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; }
+.team h3 { padding-bottom: 10px; border-bottom: 2px solid var(--tipca-violet); color: var(--tipca-violet); margin-bottom: 4px; }
+.team ul { list-style: none; margin: 0; padding: 0; }
+.team li { padding: 10px 0; border-bottom: 1px solid var(--tipca-rule); }
+.team li b { display: block; font-family: var(--tipca-font-display); font-weight: 600; font-size: 1.1rem; color: var(--tipca-violet-night); }
+.team li span { font-size: .92rem; color: var(--tipca-muted); }
+.team li a { text-decoration: none; }
+.team li a:hover b { color: var(--tipca-violet); text-decoration: underline; text-underline-offset: 3px; }
+
+.join { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px 56px; align-items: end; }
+.join p:last-child { margin-bottom: 0; }
+.join .tipca-actions { flex-direction: column; align-items: stretch; }
+
+@media (max-width: 980px) {
+  .chain { grid-template-columns: 1fr; gap: 22px; max-width: 520px; }
+  .chain li:not(:last-child)::after { top: auto; bottom: -20px; right: auto; left: 28px; width: 2px; height: 18px; }
+  .chain li:not(:last-child)::before { top: auto; bottom: -22px; right: auto; left: 24px; border: 5px solid transparent; border-top: 6px solid var(--tipca-violet); border-bottom: 0; }
+  .timeline-wide { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--tipca-violet); }
+  .timeline-wide li { padding: 0 0 22px 22px; }
+  .timeline-wide li::before { top: 4px; left: -7px; }
+}
+@media (max-width: 820px) {
+  .project-hero, .split, .remote, .join, .gallery, .team { grid-template-columns: 1fr; }
+  .project-hero .photo { order: -1; }
+  .remote .photo { max-width: 360px; }
+  .pubs li { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="tipca-container">
+
+  <header class="project-hero">
+    <div>
+      <a class="tipca-crumb" href="https://mariaalineg.github.io/tipca-site/pesquisa/projetos/" target="_blank" rel="noopener noreferrer">Projetos de pesquisa</a>
+      <h1>CLP em Plataforma Aberta</h1>
+      <p class="tipca-lead">Um controlador lógico programável didático e de baixo custo, feito com ESP32 e OpenPLC, para que estudantes de engenharia a distância pratiquem automação industrial de onde estiverem.</p>
+      <ul class="facts">
+        <li><span class="tipca-led tipca-led--on" aria-hidden="true"></span><span><strong>Em andamento</strong> desde fevereiro de 2025, agora no segundo ciclo de iniciação científica</span></li>
+        <li><span class="tipca-led tipca-led--off" aria-hidden="true"></span><span><strong>Coordenação:</strong> Profa. Dra. Maria Aline Gonçalves</span></li>
+      </ul>
+      <div class="tipca-actions">
+        <a class="tipca-button tipca-button-primary" href="https://github.com/mariaalineg/CLP" target="_blank" rel="noopener noreferrer">Ver o repositório</a>
+        <a class="tipca-button tipca-button-secondary" href="#equipe">Equipe do projeto</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="https://mariaalineg.github.io/tipca-site/assets/img/projetos/clp/estrela-triangulo.webp" width="1480" height="720" alt="Motor trifásico ligado a um painel com contatores, acionado por um módulo de relés e uma placa ESP32 numa protoboard, conectada a um notebook.">
+      <figcaption>O CLP didático comandando uma partida estrela-triângulo de um motor trifásico.</figcaption>
+    </figure>
+  </header>
+
+  <section class="tipca-section split" aria-labelledby="motivacao">
+    <h2 id="motivacao">Por que o projeto existe</h2>
+    <div>
+      <p>A educação a distância ampliou o acesso aos cursos de engenharia, mas as atividades práticas e de laboratório continuam sendo o ponto mais difícil de garantir para quem estuda longe de um campus. Controladores lógicos programáveis comerciais são caros, e sem eles o estudante de automação aprende a teoria sem programar um equipamento de verdade.</p>
+      <p>O projeto aposta em hardware de baixo custo e software livre para levar a bancada até o estudante. O mesmo kit serve de objeto de pesquisa para quem participa da iniciação científica e de recurso didático para as disciplinas de automação e controle.</p>
+    </div>
+  </section>
+
+  <section class="tipca-section split" aria-labelledby="objetivos">
+    <div>
+      <h2 id="objetivos">Objetivos</h2>
+      <p class="goal">Desenvolver e validar um protótipo funcional de CLP didático, baseado em OpenPLC e ESP32, para apoiar o ensino remoto em Engenharia e Automação Industrial.</p>
+    </div>
+    <ul class="goals">
+      <li>Projetar e implementar hardware e software integrados, com componentes de baixo custo e fácil acesso.</li>
+      <li>Configurar, personalizar e documentar o OpenPLC (Editor e Runtime) para uso educacional a distância.</li>
+      <li>Desenvolver competências técnicas e de trabalho em equipe nos estudantes de iniciação científica.</li>
+      <li>Produzir manuais, tutoriais, relatórios e artigos para divulgar os resultados.</li>
+    </ul>
+  </section>
+
+  <section class="tipca-section" aria-labelledby="funcionamento">
+    <div class="tipca-section-head">
+      <h2 id="funcionamento">Como o kit funciona</h2>
+      <p>A lógica é escrita em linguagem ladder, conforme a norma IEC 61131-3, e roda numa placa ESP32 que comanda cargas reais.</p>
+    </div>
+    <ol class="chain" aria-label="Caminho do sinal no kit">
+      <li><h3>OpenPLC Editor</h3><p>No computador, o estudante escreve o programa em ladder e envia para a placa.</p></li>
+      <li class="core"><h3>ESP32</h3><p>Com o OpenPLC Runtime, lê botoeiras e sensores e executa a lógica.</p></li>
+      <li><h3>Módulo de relés</h3><p>Isola a placa e aciona as bobinas dos contatores.</p></li>
+      <li><h3>Contatores</h3><p>Chaveiam a potência, como numa partida estrela-triângulo.</p></li>
+      <li><h3>Motor trifásico</h3><p>A carga real que responde ao programa.</p></li>
+    </ol>
+    <div class="gallery">
+      <figure class="photo">
+        <img src="https://mariaalineg.github.io/tipca-site/assets/img/projetos/clp/esp32-bancada.webp" width="1120" height="720" loading="lazy" alt="Protoboard com placa ESP32, botões, LEDs indicadores e módulo de quatro relés com os LEDs acesos.">
+        <figcaption>Montagem na protoboard: ESP32, botões de entrada, LEDs de estado e módulo de relés.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="https://mariaalineg.github.io/tipca-site/assets/img/projetos/clp/comando-estrela-triangulo.webp" width="1270" height="598" loading="lazy" alt="Motorredutor trifásico com a caixa de ligação aberta, cabeado a um painel com disjuntor-motor, três contatores, fonte e bornes.">
+        <figcaption>Painel de comando da partida estrela-triângulo, com três contatores, ligado ao motor.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tipca-section" aria-labelledby="etapas">
+    <div class="tipca-section-head">
+      <h2 id="etapas">Etapas</h2>
+      <p>O primeiro ciclo, em 2025, levou o kit do levantamento de requisitos à documentação final.</p>
+    </div>
+    <ol class="timeline-wide">
+      <li><time>mar–abr 2025</time><h3>Requisitos</h3><p>Arquitetura do CLP, escolha de componentes e divisão das frentes de trabalho.</p></li>
+      <li><time>mai–jun 2025</time><h3>Hardware</h3><p>Circuitos com ESP32 e Arduino; testes de alimentação, entradas e saídas.</p></li>
+      <li><time>jul–ago 2025</time><h3>Software</h3><p>Instalação do OpenPLC Editor e Runtime e primeiras lógicas em ladder.</p></li>
+      <li><time>set–out 2025</time><h3>Uso didático</h3><p>Personalização do OpenPLC, exemplos de automação e manuais.</p></li>
+      <li><time>nov–dez 2025</time><h3>Documentação</h3><p>Relatórios técnicos e artigos para eventos e periódicos.</p></li>
+      <li class="now"><time>2026</time><h3>Segundo ciclo</h3><p>Novos estudantes de iniciação científica dão continuidade ao kit.</p></li>
+    </ol>
+  </section>
+
+  <section class="tipca-section remote" aria-labelledby="distancia">
+    <div>
+      <div class="tipca-section-head" style="grid-template-columns:1fr;margin-bottom:20px">
+        <h2 id="distancia">Pesquisa feita a distância</h2>
+      </div>
+      <ul>
+        <li><strong>O kit vai até o estudante</strong>Placas e componentes são enviados ao polo de apoio mais próximo, e cada participante faz os testes onde mora.</li>
+        <li><strong>Frentes de trabalho</strong>Hardware, lógica programável, redes e software, distribuídos conforme o perfil e o interesse de cada estudante.</li>
+        <li><strong>Orientação contínua</strong>Reuniões por videoconferência a cada três semanas, com registro das decisões e dos próximos passos.</li>
+        <li><strong>Código aberto e versionado</strong>O desenvolvimento é registrado em repositório público no GitHub.</li>
+      </ul>
+    </div>
+    <figure class="photo">
+      <img src="https://mariaalineg.github.io/tipca-site/assets/img/projetos/clp/estudante-polo.webp" width="768" height="1024" loading="lazy" alt="Estudante de costas, sentada a uma mesa, montando um circuito numa protoboard ao lado de um notebook e de uma maleta de componentes.">
+      <figcaption>Estudante do PIC 2026 montando o kit no polo de apoio.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tipca-section" aria-labelledby="resultados">
+    <div class="tipca-section-head">
+      <h2 id="resultados">Resultados</h2>
+      <p>Um protótipo funcional com integração estável entre ESP32 e OpenPLC, manuais de montagem e uso, e os trabalhos abaixo.</p>
+    </div>
+    <ul class="pubs">
+      <li><span class="kind">Artigo</span><div><h3>Do protótipo à indústria: iniciação científica a distância com ESP32 e OpenPLC na formação por competências <span class="tipca-tag">Submetido</span></h3><p>Gonçalves, M. A.; Vicente, L. S.; Custódio, E. S.; Pedroso, J. M. Revista da ABENGE, 2025.</p></div></li>
+      <li><span class="kind">Anais</span><a href="https://www.even3.com.br/anais/XVIIIENFOCUNINTER/1229793-APLICABILIDADE-DE-MICROCONTROLADOR-ESP32-NO-MEIO-INDUSTRIAL-E-ACADEMICO" target="_blank" rel="noopener noreferrer"><h3>Aplicabilidade de microcontrolador ESP32 no meio industrial e acadêmico</h3><p>Vicente, L. S.; Gonçalves, M. A.; Custódio, E. S. ENFOC, Curitiba, 2025.</p></a></li>
+      <li><span class="kind">Anais</span><a href="https://www.even3.com.br/anais/XVIIIENFOCUNINTER/1249608-OPENPLC-NA-PRATICA--USABILIDADE-CUSTOMIZACAO-E-DISTRIBUICAO-EM-AMBIENTES-EDUCACIONAIS-E-TECNICOS" target="_blank" rel="noopener noreferrer"><h3>OpenPLC na prática: usabilidade, customização e distribuição em ambientes educacionais e técnicos</h3><p>Silva, N. E.; Gonçalves, M. A.; Custódio, E. S. ENFOC, Curitiba, 2025.</p></a></li>
+      <li><span class="kind">Apresentação</span><div><h3>Proposta de controlador programável de hardware aberto para ensino a distância em engenharia e automação</h3><p>Custódio, E. S.; Gonçalves, M. A. CIAED, Congresso Internacional ABED de Educação a Distância, 2025.</p></div></li>
+      <li><span class="kind">Trabalho</span><div><h3>Iniciação científica remota como prática de alto impacto na educação a distância em engenharia <span class="tipca-tag">Submetido</span></h3><p>Gonçalves, M. A.; Custódio, E. S.; Pedroso, J. M. CIAED, 2026.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="tipca-section" aria-labelledby="equipe">
+    <div class="tipca-section-head">
+      <h2 id="equipe">Equipe</h2>
+      <p>Docentes pesquisadores e estudantes de iniciação científica de diferentes cursos e estados.</p>
+    </div>
+    <div class="team">
+      <div>
+        <h3>Pesquisadores</h3>
+        <ul>
+          <li><a href="https://mariaalineg.github.io/tipca-site/equipe/maria-aline/" target="_blank" rel="noopener noreferrer"><b>Maria Aline Gonçalves</b><span>Coordenadora</span></a></li>
+          <li><a href="https://mariaalineg.github.io/tipca-site/equipe/eliane/" target="_blank" rel="noopener noreferrer"><b>Eliane Silva Custódio</b><span>Pesquisadora</span></a></li>
+          <li><a href="https://mariaalineg.github.io/tipca-site/equipe/juliano/" target="_blank" rel="noopener noreferrer"><b>Juliano de Mello Pedroso</b><span>Pesquisador</span></a></li>
+          <li><a href="https://mariaalineg.github.io/tipca-site/equipe/amilton/" target="_blank" rel="noopener noreferrer"><b>Amilton Carlos Rattmann</b><span>Pesquisador</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Estudantes</h3>
+        <ul>
+          <li><b>Leonilson Sebastião Vicente</b><span>Engenharia Elétrica, desde 2025</span></li>
+          <li><b>Larissa Ferreira Eleotério</b><span>Engenharia Elétrica</span></li>
+          <li><b>Ester Martins Oliveira Viana</b><span>Engenharia de Software</span></li>
+          <li><b>Claudson Luan Felis Reis</b><span>Automação Industrial</span></li>
+          <li><b>Leandro Veiga Weber</b><span>Engenharia Elétrica</span></li>
+          <li><b>Arthur Freitas Cardoso</b><span>Física</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Egressos</h3>
+        <ul>
+          <li><b>Nelson Emeliano Silva</b><span>Análise e Desenvolvimento de Sistemas, 2025</span></li>
+        </ul>
+        <p style="margin-top:16px"><a class="tipca-link" href="https://mariaalineg.github.io/tipca-site/equipe/" target="_blank" rel="noopener noreferrer">Ver a equipe completa do TiPCA</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tipca-section tipca-panel tipca-on-dark join" aria-labelledby="participar">
+    <div>
+      <h2 id="participar">Como participar</h2>
+      <p style="margin-top:14px">O projeto recebe estudantes pelo Programa de Iniciação Científica. Já participaram estudantes de Engenharia Elétrica, Engenharia de Software, Automação Industrial, Análise e Desenvolvimento de Sistemas e Física.</p>
+      <p>Você precisa de um computador e de disponibilidade para as reuniões de orientação. O material do kit é enviado ao seu polo.</p>
+    </div>
+    <div class="tipca-actions">
+      <a class="tipca-button tipca-button-primary" href="https://mariaalineg.github.io/tipca-site/pic/2027/" target="_blank" rel="noopener noreferrer">Conheça o PIC</a>
+      <a class="tipca-button tipca-button-secondary" href="https://github.com/mariaalineg/CLP" target="_blank" rel="noopener noreferrer">Ver o repositório</a>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
